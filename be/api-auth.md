@@ -38,6 +38,7 @@
 | 401 | `AUTH_TOKEN_EXPIRED` | 액세스 토큰 만료 | 재발급을 한 번 부르고 원래 요청을 다시 보낸다 |
 | 401 | `AUTH_UNAUTHORIZED` | 토큰 없음 · 위조 | 로그인 화면으로 |
 | 401 | `AUTH_INVALID_REFRESH_TOKEN` | 리프레시 토큰을 쓸 수 없음 | 로그인 화면으로 (`/login?next=`) |
+| 403 | `AUTH_TERMS_AGREEMENT_REQUIRED` | **새로.** 외부 AI 전송 동의를 철회했거나 필수 약관 동의가 남은 회원이 부름 (PRD COMMON-03) | 화면을 막는 기준은 A-5의 `termsAgreementRequired`. 서버에 아직 없다. 마이페이지 작업 때 올린다 |
 | 404 | `RESOURCE_NOT_FOUND` | 없는 경로 · 대상 | |
 | 500 | `INTERNAL_ERROR` | 서버 오류 | |
 
@@ -181,7 +182,7 @@
 | 400 | `AUTH_REQUIRED_TERMS_NOT_AGREED` | 아직 동의하지 않은 필수 약관이 요청에 빠짐 |
 
 - 이미 동의한 약관은 다시 기록하지 않는다
-- 약관 종류는 외부 AI 전송 동의(PRD COMMON-03) 때문에 하나 늘 수 있다 (A-7)
+- 약관 종류는 외부 AI 전송 동의가 하나 는다 (PRD COMMON-03, A-7). 가입할 때 받는 방식은 논의
 
 ### A-5. 내 정보 — 새로
 
