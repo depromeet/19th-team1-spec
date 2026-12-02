@@ -10,6 +10,7 @@
 |---|---|---|
 | [api-auth.md](api-auth.md) | 인증 · 계정 | 초안 |
 | [api-chat.md](api-chat.md) | 채팅 | 초안 |
+| [api-collection.md](api-collection.md) | 컬렉션 · 저장물 상세 | 초안 |
 
 ## 상태 표기
 
