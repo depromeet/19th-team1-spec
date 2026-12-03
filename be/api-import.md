@@ -353,7 +353,7 @@ data: {"itemId":42}
 
 | API | 쓰는 곳 | 스펙 |
 |---|---|---|
-| 저장물 상세 | 정리 상태 카드나 [보러 가기]를 눌러 상세로 갈 때. 들어온 곳은 `IMPORT_DETAIL` | [컬렉션 S-3](api-collection.md#s-3-저장물-상세) |
+| 저장물 상세 | 정리 상태 카드나 [보러 가기]를 눌러 상세로 갈 때. 조회 기록(S-11)의 들어온 곳은 `IMPORT_DETAIL` | [컬렉션 S-3 · S-11](api-collection.md#1-api-목록) |
 | 메모 · 카테고리 직접 고르기 · 재분류 | 미분류 저장물에 메모를 더하거나 카테고리를 정할 때 | [컬렉션 S-6 · S-7 · S-9](api-collection.md#1-api-목록) |
 | `GET /api/v1/members/me` | 동의 철회 상태 `aiTransferAgreed` | [인증 · 계정 A-5](api-auth.md#a-5-내-정보--새로) |
 
