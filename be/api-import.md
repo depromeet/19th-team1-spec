@@ -1,6 +1,6 @@
 # API 스펙 — 가져오기 (초안)
 
-- 기준: [PRD 4-1 가져오기](../PRD.md#4-1-가져오기), [4-2 저장 후 처리](../PRD.md#4-2-저장-후-처리), [4-5 공통](../PRD.md#4-5-공통) COMMON-01 · COMMON-03 · COMMON-05 (spec main `edbfce2`), 서버 문서 architecture.md (서버 main `0c1f73f`)
+- 기준: [PRD 4-1 가져오기](../PRD.md#4-1-가져오기), [4-2 저장 후 처리](../PRD.md#4-2-저장-후-처리), [4-5 공통](../PRD.md#4-5-공통) COMMON-01 · COMMON-03 · COMMON-05 (spec main `2ca20c4`), 서버 문서 architecture.md (서버 main `0c1f73f`)
 - 가져오기 API는 모두 새로 만든다. 담당 승환
 - 저장물 상세 · 메모 · 카테고리 · 재분류 · 삭제는 [컬렉션 스펙](api-collection.md)에 있다
 - 화면 문구는 이 스펙에 적지 않는다. PRD 4-1 화면 상태를 따른다
@@ -47,9 +47,12 @@
   "originalUrl": "https://blog.naver.com/abc/223456",
   "title": null,
   "platform": "BLOG",
+  "platformName": "네이버 블로그",
   "chip": "FAILED",
   "failReason": "TEMPORARY",
   "retryable": true,
+  "memoNeeded": false,
+  "reclassifying": false,
   "requestedAt": "2026-12-12T03:00:00Z",
   "savedAt": "2026-12-12T03:00:00Z"
 }
@@ -58,17 +61,20 @@
 | 필드 | 설명 |
 |---|---|
 | `originalUrl` | 사용자가 넣은 링크. 글이 섞여 있었으면 뽑은 링크다 |
-| `title` | 정리 중에 먼저 채워질 수 있다. 없으면 `null` |
-| `platform` | `YOUTUBE`, `BLOG`, `NOTION`, `OTHER`. 정리하면서 바뀔 수 있다 |
+| `title` | 정리 중에 먼저 채워질 수 있다. 지원하지 않는 링크는 사이트 이름이다(아래 '받지 않는 주소'). 없으면 `null` |
+| `platform` | `YOUTUBE`, `BLOG`, `NOTION`, `OTHER`. 정리하면서 바뀔 수 있다. 화면에 보이는 이름은 `platformName`이다 |
+| `platformName` | 화면에 보이는 플랫폼 이름(예: "브런치", "인스타그램", "쿠팡"). 서버가 주소의 도메인으로 정한다. 원문에 접속하지 않는다. 서버가 모르는 도메인이면 `null`이고 `platform`은 `OTHER`다 |
 | `chip` | `PENDING` 정리 전, `PROCESSING` 정리 중, `FAILED` 정리 실패, `null` 칩 없음 |
 | `failReason` | `chip`이 `FAILED`일 때만. 아래 표 |
 | `retryable` | 참이면 [다시 정리]를 누를 수 있다. 아래 표 |
+| `memoNeeded` | 참이면 링크만 저장된 카드의 안내를 보여 준다 (PRD 4-1 '정리가 끝나지 않은 저장물'). [컬렉션 S-3](api-collection.md#s-3-저장물-상세) `linkOnly`가 참이고 메모가 없을 때다 |
+| `reclassifying` | 참이면 재분류 중이다. 카드에 PRD 4-1 화면 상태 '재분류 중'의 문구를 보여 준다. [컬렉션 S-3](api-collection.md#s-3-저장물-상세) `reclassify`가 `IN_PROGRESS`일 때와 같다 |
 | `requestedAt` | 정리 시작 시점("방금 전", "3분 전")의 기준. 저장 · 다시 정리 · 재분류를 요청한 시각과 멈춘 정리가 다시 이어진 시각 중 가장 최근이다 |
 | `savedAt` | 처음 저장한 시각 |
 
 `chip`
 
-- 재분류 중인 저장물은 `PROCESSING`이다 (PRD 4-1 화면 상태 '재분류 중')
+- 재분류 중인 저장물은 `PROCESSING`이다 (PRD 4-1 화면 상태 '재분류 중'). 처음 정리와는 `reclassifying`으로 나눈다
 - 정리가 끝난 미분류 저장물은 재분류 중이 아니면 `null`이다
 - 동의를 철회한 회원의 정리 전 · 정리 중 저장물은 `PENDING`이다. 정리가 멈춰 있다 (PRD COMMON-03)
 
@@ -98,8 +104,10 @@
 | 잠깐의 오류 | 3번까지 시도한 뒤 정리 실패 | `TEMPORARY` |
 
 - 받지 않는 주소
-  - PRD 4-1 '지원하지 않는 링크의 범위', 유튜브 채널 · 재생목록, 인스타그램
-  - robots.txt가 막은 주소, HTML이 아닌 응답(PDF · 이미지 · 텍스트 파일), 다른 주소로 넘기는 응답이 너무 많이 이어지는 주소, 서버 안쪽(사설망)을 가리키는 주소
+  - PRD 4-1 '지원하지 않는 링크의 범위', 유튜브 채널 · 재생목록, 인스타그램: 원문을 요청하지 않는다. '링크만'([컬렉션 S-3](api-collection.md#s-3-저장물-상세) `linkOnly`)이다
+    - 지원하지 않는 링크의 범위는 사이트 이름을 제목으로 준다. 목록에서는 B 카드다
+    - 유튜브 채널 · 재생목록, 인스타그램은 제목이 없다. 목록에서는 C 카드다
+  - robots.txt가 막은 주소, HTML이 아닌 응답(PDF · 이미지 · 텍스트 파일), 다른 주소로 넘기는 응답이 너무 많이 이어지는 주소, 서버 안쪽(사설망)을 가리키는 주소: 요청했지만 받지 못한 주소다. 프리런칭에서는 따로 다루지 않는다. '링크만'으로 보지 않는다
   - 정리 실패가 아니다. `chip`은 `null`이고 [다시 정리]가 없다. 남는 정보는 PRD 4-1 데이터 표를 따른다
 - 비공개 · 없는 페이지: 노션 비공개 페이지, 429를 뺀 4xx 응답(401 · 403 · 404 · 410)
 - 잠깐의 오류: 원문의 시간 초과 · 5xx · 429 응답, 정리(AI 호출) 중 오류
@@ -353,8 +361,9 @@
    - `items`에 든 카드 중 목록에 있는 카드만 받은 값으로 바꾼다. 보낸 ID 중 둘 다에 없는 카드(지운 저장물)는 토스트 없이 뺀다
 3. I-5의 `completedItemIds`에 든 카드는 목록에서 빼고 정리 완료 토스트와 [컬렉션에서 보기]를 보여 준다 (PRD 4-1 화면 상태 '정리 완료')
 4. `FAILED` 카드는 `failReason`으로 안내를 고른다. [다시 정리]는 `ACCESS_DENIED`가 아닐 때 보이고, `retryable`일 때 켠다
-5. [다시 정리]를 누르면 I-3을 부르고 받은 `item`으로 카드를 바꾼다
-6. 가져오기 탭을 떠나면 2번의 확인을 멈춘다
+5. 카드 문구는 `reclassifying`이 참이면 재분류 문구, 아니고 `memoNeeded`가 참이면 링크만 안내를 보여 준다 (PRD 4-1 '정리가 끝나지 않은 저장물')
+6. [다시 정리]를 누르면 I-3을 부르고 받은 `item`으로 카드를 바꾼다
+7. 가져오기 탭을 떠나면 2번의 확인을 멈춘다
 
 동의를 철회한 동안 (PRD COMMON-03)
 
