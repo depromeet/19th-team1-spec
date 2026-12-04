@@ -76,7 +76,7 @@
 
 - 재분류 중인 저장물은 `PROCESSING`이다 (PRD 4-1 화면 상태 '재분류 중'). 처음 정리와는 `reclassifying`으로 나눈다
 - 정리가 끝난 미분류 저장물은 재분류 중이 아니면 `null`이다
-- 동의를 철회한 회원의 정리 전 · 정리 중 저장물은 `PENDING`이다. 정리가 멈춰 있다 (PRD COMMON-03)
+- 동의를 철회한 회원의 정리 전 · 정리 중 저장물은 `PENDING`이다. 정리가 멈춰 있다. 다시 동의하면 이어서 정리된다 (PRD COMMON-03)
 
 `failReason`과 `retryable` (PRD 4-1 정리 실패)
 
