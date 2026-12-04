@@ -19,7 +19,7 @@
 | 404 | `ITEM_NOT_FOUND` | 없는 저장물, 다른 회원의 저장물, 지운 저장물 (PRD COMMON-05) |
 
 - I-2 · I-4 · I-5는 철회해도 부를 수 있다
-- 화면이 철회 상태를 아는 기준은 내 정보의 `aiTransferAgreed`다 ([인증 · 계정 A-5](api-auth.md#a-5-내-정보--새로))
+- 화면이 철회 상태를 아는 기준은 내 정보의 `aiTransferAgreed`다 ([인증 · 계정 A-5](api-auth.md#a-5-내-정보--있음))
 - 다른 회원의 저장물도 403이 아니라 404다
 - 하루 한도를 넘으면 429다. 코드는 API마다 다르다 (I-1, I-3, [컬렉션 S-9](api-collection.md#s-9-재분류-요청))
 
@@ -325,7 +325,7 @@
 |---|---|---|
 | 저장물 상세 | 정리 상태 카드나 [보러 가기]를 눌러 상세로 갈 때. 조회 기록(S-11)의 들어온 곳은 `IMPORT_DETAIL` | [컬렉션 S-3 · S-11](api-collection.md#1-api-목록) |
 | 메모 · 카테고리 직접 고르기 · 재분류 | 미분류 저장물에 메모를 더하거나 카테고리를 정할 때 | [컬렉션 S-6 · S-7 · S-9](api-collection.md#1-api-목록) |
-| `GET /api/v1/members/me` | 동의 철회 상태 `aiTransferAgreed` | [인증 · 계정 A-5](api-auth.md#a-5-내-정보--새로) |
+| `GET /api/v1/members/me` | 동의 철회 상태 `aiTransferAgreed` | [인증 · 계정 A-5](api-auth.md#a-5-내-정보--있음) |
 
 ---
 
