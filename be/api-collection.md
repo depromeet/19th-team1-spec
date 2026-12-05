@@ -191,7 +191,8 @@
     "failReason": null,
     "retry": "HIDDEN",
     "linkOnly": false,
-    "reclassify": "HIDDEN"
+    "reclassify": "HIDDEN",
+    "reclassifyResult": null
   }
 }
 ```
@@ -205,6 +206,7 @@
 | `retry` | [다시 정리하기] 버튼 상태. 아래 표 |
 | `linkOnly` | 참이면 "링크만 저장된 자료예요" (PRD 4-1 화면 상태 '정보 부족', 용어 '링크만 저장된 자료'). 정리가 끝났고 원문을 요청하지 않아 링크만 남은 저장물이다. [가져오기 2절](api-import.md#2-공통-모양) '받지 않는 주소' 중 PRD 4-1 '지원하지 않는 링크의 범위', 유튜브 채널 · 재생목록, 인스타그램이다. 지원하지 않는 링크는 사이트 이름이 제목이다. 메모가 있어도 참이다. 정리 실패 저장물은 거짓이다 (정리 실패 화면을 따른다) |
 | `reclassify` | 재분류 버튼 상태. 아래 표 |
+| `reclassifyResult` | 마지막 재분류 결과. `NOT_FOUND` 못 찾음, `ERROR` 분류 중 오류. 카테고리를 찾았거나, 재분류 중이거나, 재분류한 적이 없으면 `null` (PRD 4-1 화면 상태) |
 
 `processStatus`
 
@@ -407,9 +409,9 @@
 - `reclassifyLimit`의 `used`는 오늘 쓴 횟수, `limit`은 하루 횟수(5), `resetAt`은 다시 세는 시각(한국 시간 자정)이다
 - 화면은 `reclassify`가 `IN_PROGRESS`가 아니게 될 때까지 S-3을 5초마다 다시 부른다
 - 맞는 카테고리를 찾으면 `category`가 채워진다. 못 찾으면 기존 값 그대로다 (PROCESS-02)
-  - `IN_PROGRESS`가 끝났는데 `category`가 여전히 `null`이면 못 찾은 것이다. 화면은 못 찾음 안내를 보여 준다 (PRD 4-1 화면 상태)
-- 재분류는 요청하고 5분 안에 끝난다. 5분이 지나거나 AI 오류로 끝나도 못 찾은 것과 같다 (PRD PROCESS-02)
-  - `category`는 그대로다. `reclassify`는 `AVAILABLE`로 돌아오고, 오늘 5번을 다 썼으면 `LIMIT_REACHED`다
+  - `IN_PROGRESS`가 끝나면 `reclassifyResult`로 안내를 고른다. `NOT_FOUND`면 못 찾음 안내, `ERROR`면 "분류 중 문제가 발생했어요." (PRD 4-1 화면 상태)
+- 재분류는 요청하고 5분 안에 끝난다. 도중에 오류가 나거나 5분이 지나면 `reclassifyResult`가 `ERROR`다 (PRD PROCESS-02)
+  - `category`는 그대로다. `reclassify`는 S-3 표대로 다시 정해진다
   - 그래서 S-3을 5초마다 부르는 것은 길어도 5분 남짓이면 멈춘다
 - 하루 5번은 받아들인 요청 수다. 카테고리를 찾았는지, 저장물을 지웠는지와 관계없다 ([가져오기 2절 하루 한도](api-import.md#2-공통-모양))
 - 재분류 중에 동의를 철회하면 결과 없이 재분류가 끝난다. 다시 동의해도 이어 가지 않고, 쓴 횟수는 그대로다 (5절 4번, 논의)
