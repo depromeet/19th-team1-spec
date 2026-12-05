@@ -410,7 +410,7 @@
 - 화면은 `reclassify`가 `IN_PROGRESS`가 아니게 될 때까지 S-3을 5초마다 다시 부른다
 - 맞는 카테고리를 찾으면 `category`가 채워진다. 못 찾으면 기존 값 그대로다 (PROCESS-02)
   - `IN_PROGRESS`가 끝나면 `reclassifyResult`로 안내를 고른다. `NOT_FOUND`면 못 찾음 안내, `ERROR`면 "분류 중 문제가 발생했어요." (PRD 4-1 화면 상태)
-- 재분류는 요청하고 5분 안에 끝난다. 도중에 오류가 나거나 5분이 지나면 `reclassifyResult`가 `ERROR`다 (PRD PROCESS-02)
+- 재분류는 요청하고 5분 안에 끝난다. 도중에 오류가 나거나 5분이 지나면 분류 중 오류다. 미분류면 `reclassifyResult`가 `ERROR`다 (PRD PROCESS-02)
   - `category`는 그대로다. `reclassify`는 S-3 표대로 다시 정해진다
   - 5분이 지나면 그 재분류는 끝난 것이다. 늦게 나온 결과는 버린다
   - 그래서 S-3을 5초마다 부르는 것은 길어도 5분 남짓이면 멈춘다
